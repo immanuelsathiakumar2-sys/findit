@@ -17,28 +17,44 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * Connects to Postgres (Neon) when DATABASE_URL is set, and creates the tables with Flyway.
- * Without DATABASE_URL, or if the database can't be reached at startup, FindIt runs without one.
+ * Accounts, saved products and price alerts need it; without DATABASE_URL, or if the database can't be reached at startup, FindIt runs without one.
  */
 @Configuration
 public class DatabaseConfig {
     private static final Logger log = LoggerFactory.getLogger(DatabaseConfig.class);
 
+    /** The connection, shared by the price store and the account store. */
+    public record Database(JdbcTemplate jdbc) {
+        public static final Database NONE = new Database(null);
+        public boolean enabled() { return jdbc != null; }
+    }
+
     @Bean(destroyMethod = "")
-    PriceStore priceStore(FinditProperties props) {
+    Database database(FinditProperties props) {
         String url = props.databaseUrl();
         if (url == null || url.isBlank()) {
-            log.info("No DATABASE_URL: price history and the shared search cache are off.");
-            return PriceStore.NONE;
+            log.info("No DATABASE_URL: price history, the shared search cache and accounts are off.");
+            return Database.NONE;
         }
         try {
             HikariDataSource ds = dataSource(url.trim());
             Flyway.configure().dataSource(ds).load().migrate();
             log.info("Database connected ({}).", ds.getJdbcUrl().replaceAll("\\?.*", ""));
-            return new JdbcPriceStore(new JdbcTemplate(ds));
+            return new Database(new JdbcTemplate(ds));
         } catch (RuntimeException e) {
             log.error("Database unavailable, running without it: {}", e.getMessage());
-            return PriceStore.NONE;
+            return Database.NONE;
         }
+    }
+
+    @Bean
+    PriceStore priceStore(Database db) {
+        return db.enabled() ? new JdbcPriceStore(db.jdbc()) : PriceStore.NONE;
+    }
+
+    @Bean
+    AccountStore accountStore(Database db) {
+        return new AccountStore(db.jdbc());
     }
 
     /** Accepts Neon's connection string (postgresql://user:password@host/db?sslmode=require) or a jdbc:postgresql:// URL. */

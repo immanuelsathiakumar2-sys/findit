@@ -1,16 +1,18 @@
 # FindIt — AI price & review aggregator
 
-React 18 + Vite 5 + Tailwind CSS 3 + Lucide icons. Live product photos, prices and buy links come from the
+React 18 + TypeScript + React Router + Vite 5 + Tailwind CSS 3 + Lucide icons. Live product photos, prices and buy links come from the
 **Spring Boot backend in `../findit-backend`** (Java 21), which calls the stores' official affiliate APIs.
 Without the backend, the app runs on demo data.
 
-The old Node version of the server is still in `server/` for reference (`npm run server:node`); the Spring Boot
-backend replaces it and has the same API, so you can delete `server/` once you're happy.
+Visitors sign in first (`/login`). In live builds accounts live on the backend (Postgres): saved products and
+price alerts follow the account to any device (`src/lib/account.ts`, `src/hooks/useAuth.ts`). In demo builds, or
+when the server has no database, the account is kept in the browser only.
 
 ```bash
 npm install
 npm run dev            # demo data: http://localhost:5173/ (opens on the home page)
-npm run build          # production build in dist/
+npm run typecheck      # TypeScript check
+npm run build          # type check + production build in dist/
 npm run build:single   # one self-contained dist/index.html (for sharing a preview)
 ```
 
@@ -30,7 +32,7 @@ Currency/locale lives in `src/lib/format.js` (`CURRENCY`).
 
 ## Pages
 * **Home page** (`#/`, `src/components/Home.jsx`): the site always opens here. A welcome section (`Welcome.jsx`) animates in: the logo draws itself, the headline cycles through categories, the big search box types example searches, then trending searches and category cards rise in (all motion off under reduced motion). Below it: live/demo status with refresh, biggest discounts today, the deals carousel, then every electronics deal in one swipeable row per category (laptops, smartphones, audio), and a how-it-works band. Deals come from the server's `GET /api/deals` (`src/hooks/useDeals.js`, re-checked every 10 min) and fall back to the demo catalog when live data is off or the server has no keys. `#/deals` uses the same feed.
-* Hash routes (`src/lib/route.js`): `#/` home, `?q=…#/search` search results, `#p-<id>` product, `#/deals`, `#/alerts`, `#/account`, `#/about`, `#/how-it-works`, `#/disclosure`, `#/privacy` (pages in `src/components/Pages.jsx`). Review the disclosure and privacy text before launch.
+* Routes (React Router, `src/lib/route.ts`): `/` home, `/search?q=…` results, `/search?saved=1` saved products, `/product/<id>`, `/deals`, `/alerts`, `/account`, `/login`, `/about`, `/how-it-works`, `/disclosure`, `/privacy` (pages in `src/pages/`). Real paths need the host to answer every page with `index.html`: `vercel.json` rewrites do that on Vercel, and the Spring Boot backend does it when it serves the site. Review the disclosure and privacy text before launch.
 * **Search results** (`?q=laptop`): auto-scrolling dark deals carousel (best value, biggest drop, top rated, lowest price, most reviewed; 5 s per slide, pauses on hover/touch/focus, pause button, swipe, off under reduced motion), breadcrumbs, filter sidebar, product grid/list.
 * **Product detail** (`#p-<product-id>`): gallery, spec tiles, AI review summary, all store prices, wishlist + buy buttons, related products.
 * **Logo**: `src/components/Logo.jsx` draws the mark and wordmark as inline SVG (no image files). The mark's gradient reads `--logo-1..5` from `tokens.css` and switches to brighter stops in dark mode; the "it" uses `--color-logo`. On narrow phones the header shows the mark only. Ready-made logo files (SVG + PNG, light/dark, horizontal/stacked, app icon, favicon) are in `brand/`.

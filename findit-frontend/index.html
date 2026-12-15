@@ -14,7 +14,7 @@
       // set theme before first paint to avoid a flash
       (function () {
         try {
-          var m = localStorage.getItem('findit:theme') || 'system';
+          var m = localStorage.getItem('findit:theme') || 'dark';
           var d = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.dataset.theme = d ? 'dark' : 'light';
         } catch (e) {}
@@ -23,6 +23,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

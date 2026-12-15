@@ -1,35 +1,31 @@
 /* ==========================================================================
-   DESIGN TOKENS: the single place to re-theme FindIt.
-   Colors are "R G B" channels (no rgb()) so Tailwind opacity modifiers work.
-   Current values follow the reference template: monochrome black & white,
-   light-gray product tiles (#F6F6F6), near-black hero (#211C24), Inter type,
-   8–9px corners, black primary buttons and white outline secondary buttons.
+   DESIGN TOKENS: Light Mode (:root) & Obsidian Dark Mode (:root[data-theme='dark']).
+   Colors are "R G B" channels so Tailwind opacity modifiers work.
    ========================================================================== */
 :root {
-  /* Surfaces */
-  --color-bg: 255 255 255;
-  --color-surface: 255 255 255;
-  --color-surface-2: 246 246 246;   /* product tiles, search field, spec boxes */
-  --color-border: 235 235 235;
-  --color-navy: 33 28 36;           /* hero banner + footer (#211C24) */
+  /* Surfaces (Light Mode: clean porcelain + crisp white bento cards) */
+  --color-bg: 244 246 250;         /* #F4F6FA soft cool-gray canvas */
+  --color-surface: 255 255 255;    /* #FFFFFF elevated bento card */
+  --color-surface-2: 237 241 247;  /* #EDF1F7 nested tiles, pills, inputs */
+  --color-border: 221 227 236;     /* #DDE3EC subtle hairline border */
+  --color-navy: 238 242 248;       /* #EEF2F8 light hero backdrop */
 
   /* Text */
-  --color-ink: 0 0 0;
-  --color-ink-muted: 108 108 108;   /* #6C6C6C secondary text, inactive nav */
-  --color-ink-subtle: 160 160 160;
+  --color-ink: 15 23 42;           /* #0F172A deep slate ink */
+  --color-ink-muted: 71 85 105;    /* #475569 secondary text */
+  --color-ink-subtle: 120 132 150; /* #788496 muted labels */
 
   /* Brand & semantic */
-  --color-brand: 0 0 0;             /* primary buttons, active states, checkboxes */
-  --color-brand-ink: 255 255 255;   /* text on primary */
-  --color-brand-soft: 240 240 240;  /* selected chips, hovers */
-  --color-accent: 113 75 255;       /* sparing accent (AI sparkle) taken from the template's purple imagery */
-  --color-success: 23 140 64;
-  --color-warning: 196 112 0;
+  --color-brand: 79 107 142;       /* steel-blue accent */
+  --color-brand-ink: 255 255 255;
+  --color-brand-soft: 232 238 246;
+  --color-accent: 234 138 21;      /* warm amber highlight */
+  --color-success: 22 163 74;
+  --color-warning: 217 119 6;
   --color-danger: 220 38 38;
-  --color-star: 255 176 0;
-  --color-logo: 255 93 36;          /* orange "it" in the FindIt wordmark */
-  /* logo mark gradient (navy → blue → coral → orange → amber); the -dark- set is for dark backgrounds */
-  --logo-dark-1: #8088FF; --logo-dark-2: #4F86FF; --logo-dark-3: #D86A62; --logo-dark-4: #FF6A1F; --logo-dark-5: #F9B735;
+  --color-star: 245 158 11;
+  --color-logo: 255 93 36;
+  --logo-dark-1: #8FA8C8; --logo-dark-2: #5B7394; --logo-dark-3: #D86A62; --logo-dark-4: #FF6A1F; --logo-dark-5: #F5B041;
   --logo-1: #2A2670; --logo-2: #2D5FE4; --logo-3: #C9615E; --logo-4: #FF6A1F; --logo-5: #F9B735;
 
   /* Typography */
@@ -38,42 +34,42 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Shape */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 9px;
-  --radius-xl: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
 
-  /* Elevation: the template is flat; shadows only for floating layers */
-  --shadow-card: 0 0 0 0 transparent;
-  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  /* Elevation */
+  --shadow-card: 0 4px 20px -8px rgb(15 23 42 / 0.08);
+  --shadow-pop: 0 20px 48px -14px rgb(15 23 42 / 0.16), 0 2px 6px -2px rgb(15 23 42 / 0.06);
   --shimmer: rgb(255 255 255 / 0.75);
   color-scheme: light;
 }
 
-/* DARK THEME: same roles, night values. Applied when <html data-theme="dark">. */
+/* OBSIDIAN DARK MODE (:root[data-theme='dark']) */
 :root[data-theme='dark'] {
-  --color-bg: 14 12 16;
-  --color-surface: 20 18 23;
-  --color-surface-2: 30 27 34;
-  --color-border: 46 42 52;
-  --color-navy: 33 28 36;
+  --color-bg: 9 10 13;             /* #090A0D deep obsidian canvas */
+  --color-surface: 17 19 24;       /* #111318 elevated bento card */
+  --color-surface-2: 24 27 34;     /* #181B22 nested tiles, pills, inputs */
+  --color-border: 40 44 56;        /* crisp hairline borders */
+  --color-navy: 10 11 15;          /* #0A0B0F dark hero backdrop */
 
-  --color-ink: 255 255 255;
-  --color-ink-muted: 168 164 174;
-  --color-ink-subtle: 118 113 126;
+  --color-ink: 246 247 249;
+  --color-ink-muted: 160 166 180;
+  --color-ink-subtle: 108 114 128;
 
-  --color-brand: 255 255 255;       /* inverted: white primary buttons with black text */
-  --color-brand-ink: 0 0 0;
-  --color-brand-soft: 44 40 50;
-  --color-accent: 150 120 255;
+  --color-brand: 138 162 196;      /* luminous steel-blue pill accent */
+  --color-brand-ink: 9 10 13;
+  --color-brand-soft: 32 37 48;
+  --color-accent: 245 176 65;      /* warm amber spotlight */
   --color-success: 74 222 128;
-  --color-warning: 251 191 36;
+  --color-warning: 245 176 65;
   --color-danger: 248 113 113;
-  --color-star: 255 190 40;
+  --color-star: 245 176 65;
   --logo-1: var(--logo-dark-1); --logo-2: var(--logo-dark-2); --logo-3: var(--logo-dark-3); --logo-4: var(--logo-dark-4); --logo-5: var(--logo-dark-5);
 
-  --shadow-card: 0 0 0 0 transparent;
-  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-card: 0 8px 28px -12px rgb(0 0 0 / 0.55);
+  --shadow-pop: 0 24px 56px -14px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.07);
   --shimmer: rgb(255 255 255 / 0.06);
   color-scheme: dark;
 }
