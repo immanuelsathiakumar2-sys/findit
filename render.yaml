@@ -1,0 +1,27 @@
+# Render Blueprint for FindIt: one free web service built from the Dockerfile in this folder.
+# Render: New > Blueprint > pick this repository. Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: findit
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Store API keys: leave empty for now (the site shows demo data).
+      # When you have them, fill them in on Render's Environment tab, never in this file or in chat.
+      - key: FLIPKART_AFFILIATE_ID
+        sync: false
+      - key: FLIPKART_AFFILIATE_TOKEN
+        sync: false
+      - key: AMAZON_CREDENTIAL_ID
+        sync: false
+      - key: AMAZON_CREDENTIAL_SECRET
+        sync: false
+      - key: AMAZON_PARTNER_TAG
+        sync: false
+      - key: AMAZON_MARKETPLACE
+        value: amazon.in

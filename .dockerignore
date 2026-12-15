@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/target
+**/.env
+**/.env.local
+**/.idea
+**/.vscode
+*.zip
+exports
+findit-brand
+findit-frontend/findit-preview.html
+findit-frontend/brand/findit-logo-original.png

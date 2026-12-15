@@ -1,0 +1,227 @@
+{
+ "productInfoList": [
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000000",
+    "title": "Apple MacBook Air M3 (16 GB/512 GB SSD/macOS Sonoma) MXCU3HN/A",
+    "productBrand": "Apple",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Computers>Laptops",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 134900,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 115990,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 114990,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample0?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "Apple M3 Processor",
+     "16 GB Unified Memory RAM",
+     "512 GB SSD",
+     "34.54 cm (13.6 inch) Display",
+     "1.24 kg"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000001",
+    "title": "ASUS Vivobook 16 Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) X1605VA-MB541WS Thin and Light Laptop",
+    "productBrand": "ASUS",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Computers>Laptops",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 76990,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 56990,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 55990,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample1?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "Intel Core i5 Processor (13th Gen)",
+     "16 GB DDR4 RAM",
+     "512 GB SSD",
+     "40.64 cm (16 inch) Display",
+     "1.88 kg"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000002",
+    "title": "Lenovo LOQ Intel Core i7 13th Gen 13650HX - (16 GB/512 GB SSD/Windows 11 Home/6 GB Graphics/NVIDIA GeForce RTX 4050) Gaming Laptop",
+    "productBrand": "Lenovo",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Computers>Laptops",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 124990,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 90990,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 89990,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample2?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "Intel Core i7 Processor (13th Gen)",
+     "16 GB DDR5 RAM",
+     "512 GB SSD",
+     "NVIDIA GeForce RTX 4050",
+     "39.62 cm (15.6 inch) Display",
+     "2.4 kg"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000004",
+    "title": "Samsung Galaxy S24 Ultra 5G (Titanium Gray, 12 GB RAM, 256 GB Storage)",
+    "productBrand": "Samsung",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Mobiles>Smartphones",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 131999,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 110999,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 109999,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample4?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "12 GB RAM | 256 GB ROM",
+     "17.27 cm (6.8 inch) Display",
+     "Snapdragon 8 Gen 3 Processor"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000005",
+    "title": "Apple iPhone 16 (Black, 128 GB)",
+    "productBrand": "Apple",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Mobiles>Smartphones",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 79900,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 70900,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 69900,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample5?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "128 GB ROM",
+     "15.49 cm (6.1 inch) Display",
+     "A18 Chip Processor"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000006",
+    "title": "Sony WH-1000XM5 Wireless Active Noise Cancelling Over-Ear Headphones with 30 Hours Battery",
+    "productBrand": "Sony",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Audio>Headphones",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 34990,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 27990,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 26990,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample6?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "Over-ear",
+     "Active noise cancellation",
+     "30 hours battery"
+    ]
+   }
+  },
+  {
+   "productBaseInfoV1": {
+    "productId": "SAMPLE0000000007",
+    "title": "boAt Airdopes 141 TWS Earbuds with 42 Hours Playback, ENx Tech",
+    "productBrand": "boAt",
+    "productDescription": "",
+    "inStock": true,
+    "categoryPath": "Audio>Headphones",
+    "imageUrls": {},
+    "maximumRetailPrice": {
+     "amount": 4490,
+     "currency": "INR"
+    },
+    "flipkartSellingPrice": {
+     "amount": 2099,
+     "currency": "INR"
+    },
+    "flipkartSpecialPrice": {
+     "amount": 1099,
+     "currency": "INR"
+    },
+    "productUrl": "https://www.flipkart.com/sample/p/sample7?affid=SAMPLE"
+   },
+   "categorySpecificInfoV1": {
+    "keySpecs": [
+     "In-ear",
+     "42 hours playback"
+    ]
+   }
+  }
+ ]
+}

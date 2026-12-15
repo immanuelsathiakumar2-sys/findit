@@ -1,0 +1,79 @@
+/* ==========================================================================
+   DESIGN TOKENS: the single place to re-theme FindIt.
+   Colors are "R G B" channels (no rgb()) so Tailwind opacity modifiers work.
+   Current values follow the reference template: monochrome black & white,
+   light-gray product tiles (#F6F6F6), near-black hero (#211C24), Inter type,
+   8–9px corners, black primary buttons and white outline secondary buttons.
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --color-bg: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-surface-2: 246 246 246;   /* product tiles, search field, spec boxes */
+  --color-border: 235 235 235;
+  --color-navy: 33 28 36;           /* hero banner + footer (#211C24) */
+
+  /* Text */
+  --color-ink: 0 0 0;
+  --color-ink-muted: 108 108 108;   /* #6C6C6C secondary text, inactive nav */
+  --color-ink-subtle: 160 160 160;
+
+  /* Brand & semantic */
+  --color-brand: 0 0 0;             /* primary buttons, active states, checkboxes */
+  --color-brand-ink: 255 255 255;   /* text on primary */
+  --color-brand-soft: 240 240 240;  /* selected chips, hovers */
+  --color-accent: 113 75 255;       /* sparing accent (AI sparkle) taken from the template's purple imagery */
+  --color-success: 23 140 64;
+  --color-warning: 196 112 0;
+  --color-danger: 220 38 38;
+  --color-star: 255 176 0;
+  --color-logo: 255 93 36;          /* orange "it" in the FindIt wordmark */
+  /* logo mark gradient (navy → blue → coral → orange → amber); the -dark- set is for dark backgrounds */
+  --logo-dark-1: #8088FF; --logo-dark-2: #4F86FF; --logo-dark-3: #D86A62; --logo-dark-4: #FF6A1F; --logo-dark-5: #F9B735;
+  --logo-1: #2A2670; --logo-2: #2D5FE4; --logo-3: #C9615E; --logo-4: #FF6A1F; --logo-5: #F9B735;
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --radius-xl: 16px;
+
+  /* Elevation: the template is flat; shadows only for floating layers */
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shimmer: rgb(255 255 255 / 0.75);
+  color-scheme: light;
+}
+
+/* DARK THEME: same roles, night values. Applied when <html data-theme="dark">. */
+:root[data-theme='dark'] {
+  --color-bg: 14 12 16;
+  --color-surface: 20 18 23;
+  --color-surface-2: 30 27 34;
+  --color-border: 46 42 52;
+  --color-navy: 33 28 36;
+
+  --color-ink: 255 255 255;
+  --color-ink-muted: 168 164 174;
+  --color-ink-subtle: 118 113 126;
+
+  --color-brand: 255 255 255;       /* inverted: white primary buttons with black text */
+  --color-brand-ink: 0 0 0;
+  --color-brand-soft: 44 40 50;
+  --color-accent: 150 120 255;
+  --color-success: 74 222 128;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-star: 255 190 40;
+  --logo-1: var(--logo-dark-1); --logo-2: var(--logo-dark-2); --logo-3: var(--logo-dark-3); --logo-4: var(--logo-dark-4); --logo-5: var(--logo-dark-5);
+
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shimmer: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}

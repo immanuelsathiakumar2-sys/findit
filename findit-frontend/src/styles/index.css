@@ -1,0 +1,58 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased transition-colors duration-200; }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-50; }
+  .btn-primary { @apply btn rounded-md bg-brand text-brand-ink hover:bg-brand/85 px-5 py-3; }
+  .btn-secondary { @apply btn rounded-md border border-ink bg-transparent text-ink hover:bg-ink hover:text-bg px-5 py-3; }
+  .btn-hero { @apply btn rounded-md border border-white/90 bg-transparent px-8 py-3.5 text-white hover:bg-white hover:text-black; }
+  .btn-ghost { @apply btn text-ink-muted hover:bg-surface-2 hover:text-ink px-3 py-2; }
+  .btn-outline { @apply btn rounded-md border border-border bg-surface text-ink hover:border-ink px-3 py-2; }
+  .input { @apply w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted; }
+  .card { @apply rounded-lg border border-border bg-surface shadow-card; }
+  .skeleton { @apply relative overflow-hidden rounded bg-surface-2; }
+  .skeleton::after { content: ''; background-image: linear-gradient(90deg, transparent, var(--shimmer), transparent); @apply absolute inset-0 -translate-x-full animate-shimmer; }
+
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* dual range slider: two stacked native inputs, only the thumbs take pointer events */
+.range-thumb { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.range-thumb::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+.range-thumb::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 18px; height: 18px; margin-top: 1px; border-radius: 9999px; background: rgb(var(--color-surface)); border: 2px solid rgb(var(--color-brand)); box-shadow: var(--shadow-pop); cursor: grab; }
+.range-thumb::-moz-range-track { background: transparent; }
+.range-thumb::-moz-range-thumb { pointer-events: auto; width: 14px; height: 14px; border-radius: 9999px; background: rgb(var(--color-surface)); border: 2px solid rgb(var(--color-brand)); cursor: grab; }
+.range-thumb:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(var(--color-brand) / 0.3); }
+
+/* deals carousel: progress bar inside the active dot */
+@keyframes deal-progress { from { width: 0; } to { width: 100%; } }
+
+/* home page welcome animation (all off under reduced motion) */
+.welcome-in { opacity: 0; animation: welcome-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards; }
+@keyframes welcome-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.welcome-mark svg g path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: welcome-draw 1.4s ease-out 0.1s forwards; }
+@keyframes welcome-draw { to { stroke-dashoffset: 0; } }
+.welcome-word { transform: translateY(110%); opacity: 0; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s; }
+.welcome-word.is-on { transform: none; opacity: 1; }
+.welcome-word.is-off { transform: translateY(-110%); opacity: 0; }
+.welcome-float { animation: welcome-float 12s ease-in-out infinite; }
+@keyframes welcome-float { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(14px, -22px) rotate(4deg); } }
+.welcome-glow { animation: welcome-glow 7s ease-in-out infinite; }
+@keyframes welcome-glow { 0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-in, .welcome-mark svg g path, .welcome-float, .welcome-glow { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .welcome-word { transition: none; }
+}

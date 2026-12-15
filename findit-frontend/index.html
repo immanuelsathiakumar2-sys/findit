@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="/src/assets/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FindIt · AI price & review aggregator</title>
+    <meta name="claude:search" content="A shopping comparison search page for FindIt that shows laptop, phone and headphone deals scanned from several online stores. Shoppers search, filter by price, rating, store and specs, compare up to four products side by side and view price history charts with price-drop alerts. Minimal black and white style with gray product tiles, a dark hero banner, black buy buttons and a product detail page, similar to a price comparison storefront." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // set theme before first paint to avoid a flash
+      (function () {
+        try {
+          var m = localStorage.getItem('findit:theme') || 'system';
+          var d = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "FindIt backend (sample data, no keys)",
+      "request": "launch",
+      "mainClass": "com.findit.FinditApplication",
+      "projectName": "findit-backend",
+      "cwd": "${workspaceFolder}",
+      "args": "--spring.profiles.active=sample"
+    },
+    {
+      "type": "java",
+      "name": "FindIt backend (real store APIs, keys from .env)",
+      "request": "launch",
+      "mainClass": "com.findit.FinditApplication",
+      "projectName": "findit-backend",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

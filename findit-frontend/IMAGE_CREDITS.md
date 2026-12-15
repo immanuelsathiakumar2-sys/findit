@@ -1,0 +1,42 @@
+# Image credits
+
+Product photos come from Wikimedia Commons under free licences. CC BY and CC BY-SA require the credit below (the product page also shows it under each photo). Photos marked "representative" show a sibling model of the same range.
+
+| Product | Photo | Author | Licence | Note |
+|---|---|---|---|---|
+| mbair-m3-13 | [M2_Macbook_Air_Midnight_model_-_1.jpg](https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Midnight_model_-_1.jpg) | KKPCW（Kyu3） | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | MacBook Air (M2) shown, same design as the M3 model |
+| mbair-m3-13 | [M2_Macbook_Air_Midnight_model_-_2.jpg](https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Midnight_model_-_2.jpg) | KKPCW（Kyu3） | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| asus-vivobook-16 | [Asus_vivobook_S15_i9.jpg](https://commons.wikimedia.org/wiki/File:Asus_vivobook_S15_i9.jpg) | Gannu03 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | ASUS Vivobook S15 shown, representative of the Vivobook range |
+| asus-vivobook-16 | [Asus_Vivobook_15.jpg](https://commons.wikimedia.org/wiki/File:Asus_Vivobook_15.jpg) | LeopardWin | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |  |
+| hp-victus-15 | [HP_Victus_15_gaming_laptop_side_view.jpg](https://commons.wikimedia.org/wiki/File:HP_Victus_15_gaming_laptop_side_view.jpg) | Laziz940 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |  |
+| hp-victus-15 | [HP_Victus_laptop.jpg](https://commons.wikimedia.org/wiki/File:HP_Victus_laptop.jpg) | OhanaUnited | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| dell-xps-14 | [DELL_XPS_13_and_15_(37080596413).jpg](https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg) | Tinh tế Photo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | Dell XPS 13 and 15 shown, representative of the XPS range |
+| lenovo-ideapad-slim5 | [Lenovo_IdeaPad_Flex14_laptop.jpg](https://commons.wikimedia.org/wiki/File:Lenovo_IdeaPad_Flex14_laptop.jpg) | Info-farmer | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | Lenovo IdeaPad Flex 14 shown, representative of the IdeaPad range |
+| acer-aspire-lite | [Acer_Aspire_A515-51.jpg](https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg) | Woofstarcat | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Acer Aspire 5 shown, representative of the Aspire range |
+| asus-rog-g14 | [ASUS_ROG_Zephyrus_2026-08-15_G14.jpg](https://commons.wikimedia.org/wiki/File:ASUS_ROG_Zephyrus_2026-08-15_G14.jpg) | P1898 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |  |
+| mbpro-m4-14 | [MacBook_Pro_(16-inch,_M4_Pro,_Silver).jpg](https://commons.wikimedia.org/wiki/File:MacBook_Pro_(16-inch,_M4_Pro,_Silver).jpg) | AzureSaturn | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | 16-inch MacBook Pro (M4 Pro) shown |
+| lenovo-legion-5 | [Lenovo_Legion_Y520_(1).jpg](https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y520_(1).jpg) | TAKA@P.P.R.S | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Lenovo Legion Y520 shown, representative of the Legion range |
+| samsung-galaxy-book4 | [20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg](https://commons.wikimedia.org/wiki/File:20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg) | Striker9498 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Samsung Galaxy Book Pro 360 shown, representative of the Galaxy Book range |
+| msi-thin-gf63 | [MSI_Thin_GF63_12UC-667_HOF2183-HDR_RAW-Export.png](https://commons.wikimedia.org/wiki/File:MSI_Thin_GF63_12UC-667_HOF2183-HDR_RAW-Export.png) | PantheraLeo1359531 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |  |
+| msi-thin-gf63 | [MSI_Thin_GF63_12UC-667_HOF2192-HDR_RAW-Export_1_cens.png](https://commons.wikimedia.org/wiki/File:MSI_Thin_GF63_12UC-667_HOF2192-HDR_RAW-Export_1_cens.png) | PantheraLeo1359531 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |  |
+| ms-surface-laptop-7 | [Microsoft_Surface_Laptop_7.jpg](https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg) | StrangeApparition2011 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |  |
+| acer-nitro-v15 | [Acer_Nitro_V_15_2026-08-15_gaming_laptop_02.jpg](https://commons.wikimedia.org/wiki/File:Acer_Nitro_V_15_2026-08-15_gaming_laptop_02.jpg) | P1898 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |  |
+| acer-nitro-v15 | [Acer_Nitro_2026-08-15_gaming_laptop.jpg](https://commons.wikimedia.org/wiki/File:Acer_Nitro_2026-08-15_gaming_laptop.jpg) | P1898 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Acer Nitro 5 shown |
+| lenovo-thinkpad-e14 | [Lenovo_ThinkPad_E14_G7_14_WUXGA.jpg](https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_E14_G7_14_WUXGA.jpg) | Rakoon | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | ThinkPad E14 Gen 7 shown |
+| galaxy-s24-ultra | [SAMSUNG_Galaxy_S24_Ultra.jpg](https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S24_Ultra.jpg) | Dinkun Chen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| galaxy-s24-ultra | [SAMSUNG_Galaxy_S24_Ultra_(6).jpg](https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S24_Ultra_(6).jpg) | Dinkun Chen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| iphone-16 | [Back_view_of_iPhone_16_Ultramarine.jpg](https://commons.wikimedia.org/wiki/File:Back_view_of_iPhone_16_Ultramarine.jpg) | メイド理世 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| iphone-16 | [About_iPhone_16_Ultramarine.jpg](https://commons.wikimedia.org/wiki/File:About_iPhone_16_Ultramarine.jpg) | メイド理世 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| pixel-9 | [Google_Pixel_9_Pro_XL_(back).jpg](https://commons.wikimedia.org/wiki/File:Google_Pixel_9_Pro_XL_(back).jpg) | D.328 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Pixel 9 Pro XL shown, same design family |
+| redmi-note-14-pro | [Redmi_Note_14_Pro_(1).jpg](https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(1).jpg) | 茅野ふたば | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| redmi-note-14-pro | [Redmi_Note_14_Pro_(2).jpg](https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(2).jpg) | 茅野ふたば | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| sony-wh1000xm5 | [Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.5.jpg](https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.5.jpg) | www.digitalpush.net | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Sony WH-1000XM3 shown, earlier model of the same line |
+| sony-wh1000xm5 | [Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg](https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg) | www.digitalpush.net | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Sony WH-1000XM3 shown |
+| airpods-pro-2 | [AirPods_Pro_(2nd_generation).jpg](https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg) | Hajoon0102 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| airpods-pro-2 | [AirPods_Pro_2.jpg](https://commons.wikimedia.org/wiki/File:AirPods_Pro_2.jpg) | aconcagua | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |  |
+| jbl-tune-770nc | [JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg](https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg) | MIKI Yoshihito | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | JBL Live 650BTNC shown, representative of JBL's noise-cancelling range |
+
+No free photo was found for: hp-pavilion-plus-14, dell-inspiron-15, boat-airdopes-141. They use the generated illustration.
+
+## Store logos
+Amazon, Flipkart and Walmart glyphs: [Simple Icons](https://simpleicons.org) v9 path data (CC0). The logos themselves are trademarks of Amazon.com Inc., Flipkart Internet Pvt Ltd and Walmart Inc. Best Buy and Croma use colour monograms. Before launch, use the badge artwork from each store's affiliate programme and follow its brand guidelines.
