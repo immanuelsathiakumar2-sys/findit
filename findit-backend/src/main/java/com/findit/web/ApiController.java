@@ -52,6 +52,7 @@ public class ApiController {
         m.put("stores", stores.ids());
         m.put("fixtures", props.fixturesOn());
         m.put("database", db.enabled());
+        m.put("accounts", db.enabled());
         return m;
     }
 

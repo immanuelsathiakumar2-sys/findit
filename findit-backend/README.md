@@ -10,6 +10,10 @@ It keeps the exact API the frontend already uses, so nothing changes on the fron
 |---|---|
 | `GET /api/health` | `{ ok, stores, fixtures }`: which stores have keys |
 | `GET /api/search?q=…` | NDJSON stream: a `start` line, one `store` line per store as it answers, then `done` with the merged products |
+| `POST /api/auth/signup`, `POST /api/auth/login` | `{ name?, email, password, remember }` → `{ ok, token, user }`. 409 `email-taken`, 401 `bad-login`, 429 after 10 wrong passwords in 15 min |
+| `GET /api/auth/me`, `POST /api/auth/logout` | with `Authorization: Bearer <token>` |
+| `GET`/`PUT /api/me/saved` | `{ ids: [...] }`: the member's saved products |
+| `GET`/`PUT /api/me/alerts` | `{ alerts: [{ id, title, target, anyStore, store, priceWhenSet, createdAt }] }`: price alerts |
 | `GET /api/deals` | JSON `{ ok, stores, failed, updatedAt, sections }`: laptops, phones and audio at least 5% below MRP, biggest cut first. 503 `{ code: "no-stores" }` with no keys |
 
 Port **8787**, the same as before, so the Vite dev server's `/api` proxy works unchanged.
@@ -80,7 +84,11 @@ With `DATABASE_URL` set, the server creates its tables on startup (Flyway, `src/
 - records each live product's lowest price once a day (`price_point`), and sends the last 90 days as
   `priceHistory` with every product, so the website's price-history chart shows real prices;
 - keeps merged search results in `search_cache` for the cache period, so a restart or a second server
-  doesn't ask the stores again.
+  doesn't ask the stores again;
+- holds the website's accounts (`app_user`, passwords as PBKDF2 hashes), sign-in sessions (`user_session`,
+  token hashes only, 30 days with "remember me", else 1 day), saved products (`saved_product`) and price
+  alerts (`price_alert`). Without a database the account endpoints answer 503 `no-database` and the website
+  keeps accounts in the browser only.
 
 Sample (fixture) prices are never recorded. Without `DATABASE_URL`, or if the database can't be reached
 at startup, the server runs as before. `/api/health` says `"database": true` when it is connected.
@@ -110,6 +118,8 @@ src/main/java/com/findit/
   SearchService.java         parallel store search, per-store progress, merge, 1 h cache
   DealsService.java          home page deals (laptops, smartphones, audio)
   web/ApiController.java     /api/health, /api/search (NDJSON), /api/deals
+  web/AccountController.java /api/auth/*, /api/me/saved, /api/me/alerts
+  web/SiteController.java    page paths (/search, /product/…) → index.html when serving the built site
   store/FlipkartStore.java   Flipkart Affiliate API adapter + parser
   store/AmazonStore.java     Amazon Creators API adapter (OAuth token, 1 call/s throttle) + parser
   store/FixtureStore.java    sample data mode
@@ -118,6 +128,8 @@ src/main/java/com/findit/
   lib/TtlCache.java          in-memory cache
   db/DatabaseConfig.java     Neon/Postgres connection (DATABASE_URL), Flyway migrations
   db/JdbcPriceStore.java     daily prices + shared search cache
+  db/AccountStore.java       accounts, sessions, saved products, price alerts
+  lib/Passwords.java         PBKDF2 password hashes, session tokens
   http/                      HTTP client (swapped for a fake in tests)
 src/main/resources/fixtures/ SAMPLE store responses (made-up prices)
 src/test/java/com/findit/    15 tests: parsers, Amazon token flow, merging, streaming API, deals, database

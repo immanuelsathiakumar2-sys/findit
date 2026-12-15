@@ -58,7 +58,8 @@ public class StoreConfig {
                 if (FinditProperties.notBlank(props.corsOrigin())) {
                     // comma-separated; * wildcards allowed, e.g. https://findit*.vercel.app for Vercel previews
                     String[] origins = java.util.Arrays.stream(props.corsOrigin().split(",")).map(String::trim).filter(o -> !o.isEmpty()).toArray(String[]::new);
-                    registry.addMapping("/api/**").allowedOriginPatterns(origins).allowedMethods("GET");
+                    registry.addMapping("/api/**").allowedOriginPatterns(origins)
+                        .allowedMethods("GET", "POST", "PUT", "DELETE").allowedHeaders("Authorization", "Content-Type", "Accept");
                 }
             }
         };

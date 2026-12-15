@@ -8,8 +8,9 @@
 
 The website calls the API on Render. The API asks the stores, records each product's price once a
 day in Neon (that's what the price-history chart shows for live products) and keeps search results
-in Neon so they survive Render's free plan going to sleep. Without store keys everything still works
-with demo data.
+in Neon so they survive Render's free plan going to sleep. Neon also holds the website's accounts
+(sign-in page), saved products and price alerts; until Neon is connected, accounts are kept in each
+visitor's browser only. Without store keys everything still works with demo data.
 
 Files that set this up: `findit-frontend/vercel.json` (Vercel build), `render.yaml` + `Dockerfile` (Render),
 `findit-backend/src/main/resources/db/migration/` (Neon tables, created automatically).

@@ -17,6 +17,7 @@ public class DatabaseConfigAccess {
     }
 
     public PriceStore priceStore(String url) {
-        return new DatabaseConfig().priceStore(new FinditProperties(null, null, false, null, null, url));
+        DatabaseConfig c = new DatabaseConfig();
+        return c.priceStore(c.database(new FinditProperties(null, null, false, null, null, url)));
     }
 }

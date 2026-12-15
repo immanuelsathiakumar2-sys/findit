@@ -11,6 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * GET /api/health          which stores are configured
  * GET /api/search?q=...    NDJSON stream: one line per store as it answers, then the merged results
  * GET /api/deals           JSON: electronics deals (laptops, phones, audio) below MRP, biggest cut first
+ * /api/auth/*, /api/me/*   accounts, saved products and price alerts (needs DATABASE_URL), see AccountController
  * </pre>
  *
  * It also serves the built frontend (../findit-frontend/dist) when that folder exists.
