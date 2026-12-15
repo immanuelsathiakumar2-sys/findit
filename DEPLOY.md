@@ -1,71 +1,72 @@
-# Put FindIt live on Render (free)
+# FindIt in production: Vercel + Render + Neon
 
-The whole site runs as **one Render web service**. The `Dockerfile` in this folder builds the
-React site, builds the Spring Boot API, and runs the API, which also serves the site. So the shop
-and its `/api` live on the same address, e.g. `https://findit.onrender.com`.
+| Part | Where | Address |
+|---|---|---|
+| Website (React, `findit-frontend/`) | **Vercel** (free Hobby plan) | `https://findit-….vercel.app` |
+| API (Spring Boot, `findit-backend/`) | **Render** (free web service, Docker) | https://findit-813y.onrender.com |
+| Database (Postgres) | **Neon** (free plan) | used by the API only |
 
-Files that make this work (all in `D:\claude`):
+The website calls the API on Render. The API asks the stores, records each product's price once a
+day in Neon (that's what the price-history chart shows for live products) and keeps search results
+in Neon so they survive Render's free plan going to sleep. Without store keys everything still works
+with demo data.
 
-| File | What it does |
-|---|---|
-| `Dockerfile` | Builds the site (`npm run build:live`) and the API (`mvn package`), runs them on Java 21 |
-| `render.yaml` | Render Blueprint: one free Docker web service, Singapore region, health check `/api/health` |
-| `.dockerignore`, `.gitignore` | Keep zips, `node_modules`, `target`, `dist` and `.env` files out |
+Files that set this up: `findit-frontend/vercel.json` (Vercel build), `render.yaml` + `Dockerfile` (Render),
+`findit-backend/src/main/resources/db/migration/` (Neon tables, created automatically).
 
-Without store API keys the site works with **demo data** (it says so on the page). Add keys later
-on Render (step 4) and it switches to live prices on the next deploy, no code change.
+Every connection string and key goes into the **Render or Vercel settings page only**. Never into a file
+in the repository, and never into a chat.
 
-## 1. Put the code on GitHub (once)
+## 1. Neon: create the database (5 min)
 
-Render deploys from a Git repository. The easiest way on Windows is **GitHub Desktop**
-(it respects `.gitignore`, so the zips and `node_modules` stay off GitHub):
+1. Sign up at https://console.neon.tech/signup (the GitHub button is quickest). The free plan needs no card.
+2. **Create project**: name `findit`, Postgres version as suggested, region **AWS Asia Pacific (Singapore)**
+   (same region as the Render API, so it's fast).
+3. On the project dashboard click **Connect**. Keep **Connection pooling** off, and copy the connection
+   string. It looks like `postgresql://neondb_owner:••••@ep-….ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`.
+   You paste it in step 2.3, nowhere else.
 
-1. Make a free account at https://github.com/signup and install https://desktop.github.com.
-2. In GitHub Desktop: **File > Add local repository** > choose `D:\claude`.
-   It says it isn't a repository yet: click **create a repository** there, name it `findit`, click **Create repository**.
-3. Click **Publish repository**. Keep **Keep this code private** ticked if you want. Click **Publish**.
+## 2. Render: connect the API to Neon (2 min)
 
-Don't drag the folder into the GitHub website instead: the website ignores `.gitignore` and
-uploads `node_modules` too.
+1. https://dashboard.render.com > service **findit** > **Environment**.
+2. Click **Add Environment Variable**: key `DATABASE_URL`, value = the Neon string from step 1.3.
+3. Check that `CORS_ORIGIN` is `https://findit*.vercel.app` (the blueprint sets it). Click **Save, rebuild and deploy**.
+4. When it's live, https://findit-813y.onrender.com/api/health shows `"database":true`.
 
-## 2. Create the service on Render
+## 3. Vercel: put the website online (5 min)
 
-1. Sign up at https://dashboard.render.com/register with **Sign in with GitHub** (no card needed for free).
-2. **New > Blueprint**. Allow Render to see your `findit` repository, then pick it.
-3. Render reads `render.yaml` and shows one service, `findit`. It asks for the store keys:
-   **leave them all empty** for now. Click **Deploy Blueprint**.
-4. The first build takes about 5 to 8 minutes. When the log says
-   `Started FinditApplication`, open the address at the top of the page (`https://findit-xxxx.onrender.com`).
+1. Sign up at https://vercel.com/signup with **Continue with GitHub** (Hobby plan, free).
+2. **Add New… > Project**, then **Import** the `findit` repository (allow Vercel to see it if asked).
+3. On the configure screen set **Root Directory** to `findit-frontend` (click **Edit**). Everything else comes
+   from `vercel.json`: framework Vite, build `npm run build:live`, output `dist`. No environment variables needed.
+4. **Deploy**. After about a minute you get the address, e.g. `https://findit-xxxx.vercel.app`.
 
-Check it works: `https://<your-address>/api/health` shows `{"ok":true,...}`.
+If you name the Vercel project something that doesn't start with `findit`, or add your own domain
+(e.g. `findit.in`), add that address to `CORS_ORIGIN` on Render, comma-separated:
+`https://findit*.vercel.app,https://findit.in`.
 
-## 3. Updating the site
+## Updating
 
-Every time you change code in `D:\claude`, open GitHub Desktop, write a short summary,
-click **Commit to main**, then **Push origin**. Render rebuilds and deploys by itself (`autoDeploy`).
+Push to `main` on GitHub (or ask Claude to): Vercel rebuilds the website and Render rebuilds the API by
+themselves. Pull requests get a Vercel preview link.
 
-## 4. Store API keys (later)
+## Free plan limits to know
 
-When you have Flipkart Affiliate or Amazon Creators API keys: Render dashboard > `findit` >
-**Environment** > fill in `FLIPKART_AFFILIATE_ID`, `FLIPKART_AFFILIATE_TOKEN`, `AMAZON_CREDENTIAL_ID`,
-`AMAZON_CREDENTIAL_SECRET`, `AMAZON_PARTNER_TAG` > **Save, rebuild and deploy**.
-Type keys only there. Never put them in a file in the repository or paste them in a chat.
+- **Render** sleeps after 15 minutes without requests; the first search after that waits 30 to 60 s while
+  it wakes (the website shows demo data if the API doesn't answer). A paid Starter instance stays awake.
+- **Neon** suspends the database when idle and wakes it in about a second on the next query. The free
+  plan's storage (0.5 GB) holds years of daily prices for thousands of products.
+- **Vercel** Hobby is for personal, non-commercial projects. Once FindIt earns affiliate commission, Vercel
+  expects the Pro plan.
 
-## Things to know about the free plan
+## Store API keys (later)
 
-- It **sleeps after 15 minutes** without visitors. The next visitor waits about 30 to 60 seconds
-  while it wakes up. A paid instance (Starter) stays awake.
-- 512 MB of memory: the container is tuned for that (it uses about 100 MB).
-- 750 free instance hours a month, enough for one service running all month.
-- A custom domain (e.g. `findit.in`) can be added under **Settings > Custom Domains**, free.
+Render > `findit` > **Environment**: `FLIPKART_AFFILIATE_ID`, `FLIPKART_AFFILIATE_TOKEN`,
+`AMAZON_CREDENTIAL_ID`, `AMAZON_CREDENTIAL_SECRET`, `AMAZON_PARTNER_TAG` > **Save, rebuild and deploy**.
+Price history starts filling the day live prices start.
 
-## Try the container on your PC (optional)
+## Everything on one server instead
 
-With Docker Desktop installed, in `D:\claude`:
-
-```
-docker build -t findit .
-docker run -p 8787:8787 findit
-```
-
-then open http://localhost:8787.
+The Render service also serves the website itself (https://findit-813y.onrender.com), so Vercel is optional.
+On your PC with Docker Desktop: `docker build -t findit .` then `docker run -p 8787:8787 findit` and open
+http://localhost:8787.

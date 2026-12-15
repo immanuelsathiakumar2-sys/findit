@@ -4,6 +4,7 @@ import com.findit.DealsService;
 import com.findit.FinditProperties;
 import com.findit.SearchService;
 import com.findit.StoreConfig;
+import com.findit.db.PriceStore;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
@@ -32,8 +33,10 @@ public class ApiController {
     private final DealsService deals;
     private final FinditProperties props;
     private final JsonMapper json;
+    private final PriceStore db;
 
-    public ApiController(StoreConfig.Stores stores, SearchService search, DealsService deals, FinditProperties props, JsonMapper json) {
+    public ApiController(StoreConfig.Stores stores, SearchService search, DealsService deals, FinditProperties props, JsonMapper json, PriceStore db) {
+        this.db = db;
         this.stores = stores;
         this.search = search;
         this.deals = deals;
@@ -41,13 +44,14 @@ public class ApiController {
         this.json = json;
     }
 
-    /** Which stores are configured. */
+    /** Which stores are configured, and whether the database is connected. */
     @GetMapping("/health")
     public Map<String, Object> health() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("ok", true);
         m.put("stores", stores.ids());
         m.put("fixtures", props.fixturesOn());
+        m.put("database", db.enabled());
         return m;
     }
 

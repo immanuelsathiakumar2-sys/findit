@@ -5,7 +5,8 @@ import java.util.Map;
 
 /**
  * A FindIt product: the shape the frontend renders (see findit-frontend/src/data/products.js),
- * with honest gaps: no rating, reviews, sentiment or price history, because the store APIs don't provide them.
+ * with honest gaps: no rating, reviews or sentiment, because the store APIs don't provide them.
+ * Price history is what FindIt itself recorded in its database (empty without one).
  */
 public record Product(
         String id,
@@ -31,6 +32,12 @@ public record Product(
         Object sentiment,
         Object reviews,
         List<Object> priceHistory) {
+
+    /** The same product with its recorded daily prices ([{date, price}], oldest first). */
+    public Product withPriceHistory(List<Object> history) {
+        return new Product(id, live, title, brand, category, kind, color, specs, specSummary, images, image, offers,
+            bestPrice, bestStore, mrp, discountPct, match, tags, rating, reviewCount, sentiment, reviews, history);
+    }
 
     public record Image(String src, String alt, String store) {}
 

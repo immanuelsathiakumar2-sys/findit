@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * variables (or .env file) the old Node server used: FLIPKART_AFFILIATE_ID, AMAZON_PARTNER_TAG...
  */
 @ConfigurationProperties("findit")
-public record FinditProperties(Flipkart flipkart, Amazon amazon, Boolean fixtures, Long cacheTtlMs, String corsOrigin) {
+public record FinditProperties(Flipkart flipkart, Amazon amazon, Boolean fixtures, Long cacheTtlMs, String corsOrigin, String databaseUrl) {
 
     public record Flipkart(String affiliateId, String affiliateToken) {
         public boolean configured() { return notBlank(affiliateId) && notBlank(affiliateToken); }

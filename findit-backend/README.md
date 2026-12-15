@@ -67,12 +67,29 @@ environment variables in your host's secret settings instead.
 | `AMAZON_CREDENTIAL_ID`, `AMAZON_CREDENTIAL_SECRET`, `AMAZON_CREDENTIAL_VERSION` (3.2 for India), `AMAZON_PARTNER_TAG`, `AMAZON_MARKETPLACE` | Amazon Associates → Tools → Creators API (needs 10 qualifying sales in 30 days) |
 | `PORT` | default 8787 |
 | `CACHE_TTL_MS` | search cache, default 1 hour (Amazon allows at most 24 h) |
-| `CORS_ORIGIN` | only when the frontend is on another domain |
+| `CORS_ORIGIN` | the website's address when it is on another domain (Vercel), comma-separated, `*` allowed: `https://findit*.vercel.app` |
+| `DATABASE_URL` | optional Neon Postgres connection string (`postgresql://user:password@host/db?sslmode=require`): turns on price history and a search cache that survives restarts |
 | `FINDIT_FIXTURES` | `1` = sample data (same as the `sample` profile) |
 
 All of them are mapped in `src/main/resources/application.properties`.
 
-## Deploy (one server for site + API)
+## Database (Neon Postgres, optional)
+
+With `DATABASE_URL` set, the server creates its tables on startup (Flyway, `src/main/resources/db/migration`) and:
+
+- records each live product's lowest price once a day (`price_point`), and sends the last 90 days as
+  `priceHistory` with every product, so the website's price-history chart shows real prices;
+- keeps merged search results in `search_cache` for the cache period, so a restart or a second server
+  doesn't ask the stores again.
+
+Sample (fixture) prices are never recorded. Without `DATABASE_URL`, or if the database can't be reached
+at startup, the server runs as before. `/api/health` says `"database": true` when it is connected.
+To run the database test locally: `FINDIT_TEST_DATABASE_URL=postgresql://postgres:pw@localhost:5432/findit ./mvnw test`.
+
+## Deploy
+
+Production: website on Vercel, this API on Render, database on Neon. See `../DEPLOY.md`.
+It also works as one server for site + API:
 
 ```bash
 cd findit-frontend && npm run build:live          # builds dist/ with live data on
@@ -99,9 +116,11 @@ src/main/java/com/findit/
   lib/Merge.java             same-model matching across stores → products with one offer per store
   lib/Specs.java             RAM / storage / processor… pulled from store text; category detection
   lib/TtlCache.java          in-memory cache
+  db/DatabaseConfig.java     Neon/Postgres connection (DATABASE_URL), Flyway migrations
+  db/JdbcPriceStore.java     daily prices + shared search cache
   http/                      HTTP client (swapped for a fake in tests)
 src/main/resources/fixtures/ SAMPLE store responses (made-up prices)
-src/test/java/com/findit/    12 tests: parsers, Amazon token flow, merging, streaming API, deals
+src/test/java/com/findit/    15 tests: parsers, Amazon token flow, merging, streaming API, deals, database
 ```
 
 To add a store: write a class implementing `StoreAdapter` (`id()`, `isConfigured()`, `search(query, category)`

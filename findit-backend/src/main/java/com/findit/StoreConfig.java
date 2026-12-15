@@ -49,14 +49,16 @@ public class StoreConfig {
         public List<String> ids() { return active.stream().map(StoreAdapter::id).toList(); }
     }
 
-    /** CORS_ORIGIN: only needed when the frontend is served from a different domain than the API. */
+    /** CORS_ORIGIN: the website's address(es) when it is served from a different domain than the API (Vercel). */
     @Bean
     WebMvcConfigurer cors(FinditProperties props) {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 if (FinditProperties.notBlank(props.corsOrigin())) {
-                    registry.addMapping("/api/**").allowedOrigins(props.corsOrigin().trim()).allowedMethods("GET");
+                    // comma-separated; * wildcards allowed, e.g. https://findit*.vercel.app for Vercel previews
+                    String[] origins = java.util.Arrays.stream(props.corsOrigin().split(",")).map(String::trim).filter(o -> !o.isEmpty()).toArray(String[]::new);
+                    registry.addMapping("/api/**").allowedOriginPatterns(origins).allowedMethods("GET");
                 }
             }
         };

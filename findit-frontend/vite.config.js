@@ -5,11 +5,15 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // `npm run build:single` emits one self-contained index.html (handy for sharing a preview).
 // `npm run dev:live` / `build:live` (mode "live") turn on live store data;
 // in dev and preview, /api is proxied to the FindIt backend (../findit-backend, Spring Boot, port 8787).
+// On Vercel the site is on another domain than the API, so it calls the Render API directly
+// (VITE_API_BASE overrides it, e.g. set in Vercel's Environment Variables).
+const RENDER_API = 'https://findit-813y.onrender.com';
+const apiBase = process.env.VITE_API_BASE ?? (process.env.VERCEL ? RENDER_API : '');
 const api = { '/api': { target: process.env.FINDIT_API || 'http://localhost:8787', changeOrigin: true } };
 export default defineConfig(({ mode }) => ({
   plugins: [react(), ...(mode === 'single' ? [viteSingleFile(), inlineFavicon()] : [])],
   // VITE_API_BASE (env var) points the frontend at an API on another domain
-  define: mode === 'live' ? { 'import.meta.env.VITE_LIVE_DATA': JSON.stringify('1') } : {},
+  define: mode === 'live' ? { 'import.meta.env.VITE_LIVE_DATA': JSON.stringify('1'), 'import.meta.env.VITE_API_BASE': JSON.stringify(apiBase) } : {},
   server: { proxy: api },
   preview: { proxy: api },
 }));

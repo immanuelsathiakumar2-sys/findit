@@ -1,4 +1,5 @@
-# Render Blueprint for FindIt: one free web service built from the Dockerfile in this folder.
+# Render Blueprint for FindIt's API: one free web service built from the Dockerfile in this folder.
+# The website is on Vercel (findit-frontend/vercel.json), the database on Neon. See DEPLOY.md.
 # Render: New > Blueprint > pick this repository. Docs: https://render.com/docs/blueprint-spec
 services:
   - type: web
@@ -11,6 +12,12 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      # Lets the Vercel website (and its preview builds) call this API.
+      - key: CORS_ORIGIN
+        value: https://findit*.vercel.app
+      # Neon connection string: paste it on Render's Environment tab only.
+      - key: DATABASE_URL
+        sync: false
       # Store API keys: leave empty for now (the site shows demo data).
       # When you have them, fill them in on Render's Environment tab, never in this file or in chat.
       - key: FLIPKART_AFFILIATE_ID

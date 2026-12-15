@@ -138,11 +138,11 @@ export default function PriceHistoryModal({ product, onClose }) {
           </dl>
 
           <div className="mt-4"><Chart data={data} /></div>
-          <p className="mt-1 text-[10px] text-ink-subtle">Lowest price across tracked stores per day · demo data</p>
+          <p className="mt-1 text-[10px] text-ink-subtle">Lowest price across tracked stores per day · {product.live ? 'recorded by FindIt' : 'demo data'}</p>
           </>) : (
             <div className="rounded-lg bg-surface-2 p-4 text-sm">
               <p className="font-semibold text-ink">No price history yet</p>
-              <p className="mt-1 text-xs text-ink-muted">This is a live price from {product.offers.map((o) => STORES[o.store].name).join(' and ')}. The stores' APIs only give today's price, so a history needs FindIt to record prices over time first.</p>
+              <p className="mt-1 text-xs text-ink-muted">This is a live price from {product.offers.map((o) => STORES[o.store].name).join(' and ')}. The stores' APIs only give today's price, so FindIt records it every day. The chart appears once there are two days of prices.</p>
             </div>
           )}
 
