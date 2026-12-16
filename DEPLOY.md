@@ -2,7 +2,7 @@
 
 | Part | Where | Address |
 |---|---|---|
-| Website (React, `findit-frontend/`) | **Vercel** (free Hobby plan) | `https://findit-….vercel.app` |
+| Website (React, `findit-frontend/`) | **Vercel** (free Hobby plan) | https://findit-gold-delta.vercel.app |
 | API (Spring Boot, `findit-backend/`) | **Render** (free web service, Docker) | https://findit-813y.onrender.com |
 | Database (Postgres) | **Neon** (free plan) | used by the API only |
 
@@ -41,6 +41,10 @@ in the repository, and never into a chat.
 3. On the configure screen set **Root Directory** to `findit-frontend` (click **Edit**). Everything else comes
    from `vercel.json`: framework Vite, build `npm run build:live`, output `dist`. No environment variables needed.
 4. **Deploy**. After about a minute you get the address, e.g. `https://findit-xxxx.vercel.app`.
+
+Live since 2026-12-16: Vercel project `findit` (Hobby), production address
+https://findit-gold-delta.vercel.app. It already matches `CORS_ORIGIN` (`https://findit*.vercel.app`), so
+sign-up, login and search reach the Render API with no extra settings.
 
 If you name the Vercel project something that doesn't start with `findit`, or add your own domain
 (e.g. `findit.in`), add that address to `CORS_ORIGIN` on Render, comma-separated:
